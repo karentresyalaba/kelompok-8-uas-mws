@@ -1,4 +1,4 @@
-// lib/models/app_drawer.dart
+// lib/widgets/custom/app_drawer.dart
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/theme_provider.dart';
@@ -24,7 +24,7 @@ class AppDrawer extends StatelessWidget {
     return Drawer(
       child: Column(
         children: [
-          // HEADER (custom) - avatar on left, name/email on the right
+          // HEADER
           Container(
             color: isDark ? Colors.grey[850] : Colors.white,
             padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
@@ -80,9 +80,7 @@ class AppDrawer extends StatelessWidget {
                   () {
                     Navigator.pushReplacement(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) => const HomePage(),
-                      ),
+                      MaterialPageRoute(builder: (context) => const HomePage()),
                     );
                   },
                 ),
@@ -93,9 +91,7 @@ class AppDrawer extends StatelessWidget {
                   () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) => const ProductListScreen(title: 'Products'),
-                      ),
+                      MaterialPageRoute(builder: (context) => const ProductListScreen(title: 'Products')),
                     );
                   },
                 ),
@@ -106,9 +102,7 @@ class AppDrawer extends StatelessWidget {
                   () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) => const ComponentsPage(),
-                      ),
+                      MaterialPageRoute(builder: (context) => const ComponentsPage()),
                     );
                   },
                 ),
@@ -119,9 +113,7 @@ class AppDrawer extends StatelessWidget {
                   () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) => const PagesPage(),
-                      ),
+                      MaterialPageRoute(builder: (context) => const PagesPage()),
                     );
                   },
                 ),
@@ -132,9 +124,7 @@ class AppDrawer extends StatelessWidget {
                   () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) => const ProductListScreen(title: 'Featured Products'),
-                      ),
+                      MaterialPageRoute(builder: (context) => const ProductListScreen(title: 'Featured Products')),
                     );
                   },
                 ),
@@ -145,9 +135,7 @@ class AppDrawer extends StatelessWidget {
                   () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) => const WishlistPage(),
-                      ),
+                      MaterialPageRoute(builder: (context) => const WishlistPage()),
                     );
                   },
                 ),
@@ -158,9 +146,7 @@ class AppDrawer extends StatelessWidget {
                   () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) => const OrdersPage(),
-                      ),
+                      MaterialPageRoute(builder: (context) => const OrdersPage()),
                     );
                   },
                 ),
@@ -171,9 +157,7 @@ class AppDrawer extends StatelessWidget {
                   () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) => const CartPage(),
-                      ),
+                      MaterialPageRoute(builder: (context) => const CartPage()),
                     );
                   },
                 ),
@@ -184,9 +168,7 @@ class AppDrawer extends StatelessWidget {
                   () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) => const ProfilePage(),
-                      ),
+                      MaterialPageRoute(builder: (context) => const ProfilePage()),
                     );
                   },
                 ),
@@ -197,9 +179,7 @@ class AppDrawer extends StatelessWidget {
                   () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) => const ChatListPage(),
-                      ),
+                      MaterialPageRoute(builder: (context) => const ChatListPage()),
                     );
                   },
                 ),
@@ -215,14 +195,11 @@ class AppDrawer extends StatelessWidget {
                     ),
                   ),
                   trailing: const Icon(Icons.chevron_right),
-                  onTap: () async {
-                    Navigator.of(context).pop();
-                    await Future.delayed(const Duration(milliseconds: 250));
+                  onTap: () {
+                    Navigator.pop(context); // Tutup drawer
                     Navigator.pushAndRemoveUntil(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) => const SplashScreen(),
-                      ),
+                      MaterialPageRoute(builder: (context) => const SplashScreen()),
                       (route) => false,
                     );
                   },
@@ -248,8 +225,7 @@ class AppDrawer extends StatelessWidget {
                   value: isDark,
                   activeColor: const Color(0xFFFFA726),
                   onChanged: (value) {
-                    Provider.of<ThemeProvider>(context, listen: false)
-                        .toggleTheme();
+                    Provider.of<ThemeProvider>(context, listen: false).toggleTheme();
                   },
                 ),
               ],
@@ -260,6 +236,7 @@ class AppDrawer extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(16),
             color: isDark ? Colors.grey[800] : Colors.grey[100],
+            width: double.infinity,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -287,8 +264,7 @@ class AppDrawer extends StatelessWidget {
     );
   }
 
-  Widget _buildMenuItem(
-      BuildContext context, IconData icon, String title, VoidCallback onTap) {
+  Widget _buildMenuItem(BuildContext context, IconData icon, String title, VoidCallback onTap) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return ListTile(
@@ -301,10 +277,9 @@ class AppDrawer extends StatelessWidget {
         ),
       ),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () async {
-        Navigator.pop(context);
-        await Future.delayed(const Duration(milliseconds: 150));
-        onTap();
+      onTap: () {
+        Navigator.pop(context); // Tutup drawer lebih dulu
+        onTap(); // Jalankan navigasi
       },
     );
   }
